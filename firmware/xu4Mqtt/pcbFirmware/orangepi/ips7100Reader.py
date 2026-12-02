@@ -71,7 +71,7 @@ def main(loopInterval):
                     ("pm10_0"   , raw_data[14])
                 ])
                 print("types:", type(dateTime), type(pm_dict.get('pc0_1')))
-                corr.doPrediction(sensor, pm_dict, datetime.datetime.now())
+                #corr.doPrediction(sensor, pm_dict, datetime.datetime.now())
             time.sleep(.5)    
             startTime = mSR.delayMints(time.time() - startTime,loopInterval)
             
