@@ -34,7 +34,10 @@ def discover():
             bus = SMBus(number)
             sensor = SPS30(bus)
             if sensor.is_sps30():
-                LOGGER.info("Found SPS30 at 0x%02x on /dev/i2c-%d", SPS30.ADDRESS, number)
+                LOGGER.info(
+                    "Found SPS30 at 0x%02x on /dev/i2c-%d (%s reads)",
+                    SPS30.ADDRESS, number, "split" if sensor.split_reads else "combined",
+                )
                 return sensor
         except OSError as error:
             # A NACK is expected on adapters without an SPS30.
